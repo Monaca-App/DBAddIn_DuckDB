@@ -1,0 +1,10 @@
+TITLE, "DuckDB 拡張特化 ネイティブ SQL サンプル (SUMMARIZE / Parquet)"
+; DuckDB 固有の SUMMARIZE および Parquet 直接集計を送信
+COMMAND, "DUCKDB_NATIVE_DIAG"
+,PARAM, "PROFILE_NAME"
+,SEQUENCE, 010, Param_Set, "PROFILE_NAME", "Local_DuckDB"
+,SEQUENCE, 020, Db_Open, "$PROFILE_NAME$"
+,SEQUENCE, 030, Db_NativeSql, "duckdb", "SELECT version();", "Scalar"
+,SEQUENCE, 040, Db_NativeSql, "duckdb", "SUMMARIZE qc_inspections;", "Query"
+,SEQUENCE, 050, Db_Close
+,SEQUENCE, 060, Exit
