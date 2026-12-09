@@ -1,4 +1,4 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <DbEmulatorConfig>
-  <Channel Name="DB_DuckDB_Channel" Mode="VirtualInMemory" BindAddress="127.0.0.1" Port="15408" SourceDialect="DuckDb" TargetDialect="Sqlite" BackendProfileName="Profile_DuckDB" PresetName="IoT_Telemetry" AccessArch="Auto" />
+  <Channel Name="DB_DuckDB_Channel" Mode="VirtualInMemory" BindAddress="127.0.0.1" Port="15408" SourceDialect="DuckDb" TargetDialect="Sqlite" BackendProfileName="Profile_DuckDB" PresetName="Factory_QC" AccessArch="Auto" />
 </DbEmulatorConfig>

@@ -11,7 +11,7 @@
 [![Excel](https://img.shields.io/badge/Excel-2016%20%2F%202019%20%2F%202021%20%2F%20M365-green.svg)](https://www.microsoft.com/excel)
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.8-purple.svg)](https://dotnet.microsoft.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-DBAddIn%20Addon-orange.svg)]()
-[![Status](https://img.shields.io/badge/Status-Planned%20(Phase%203)-yellow.svg)]()
+[![Status](https://img.shields.io/badge/Status-Active%20(v0.9.7)-brightgreen.svg)]()
 
 ## 📖 概要
 
@@ -21,8 +21,8 @@
 
 > [!NOTE]
 > **公開ステータスおよび利用前提**  
-> 本アドオンは現在設計・検討中（Phase 3 予定）の公開予定製品です。  
-> [DBAddIn 本体](https://github.com/Monaca-App/DBAddIn) 上で動作する選択購入型アドオン（対応ライセンスファイル：`DBAddIn_DuckDB.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作予定）として提供されます。詳細マニュアルは **[DuckDB 取扱説明書](./Manual/DuckDB/DuckDB取扱説明書.Md)** 、システム設計仕様は **DBAddIn設計仕様書.md** をご参照ください。
+> 本アドオンは **Active (v0.9.7)** 製品です。  
+> [DBAddIn 本体](https://github.com/Monaca-App/DBAddIn) 上で動作する選択購入型アドオン（対応ライセンスファイル：`DBAddIn_DuckDB.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）として提供されます。詳細マニュアルは **[DuckDB 取扱説明書](./Manual/DuckDB/DuckDB取扱説明書.Md)** 、システム設計仕様は **DBAddIn設計仕様書.md** をご参照ください。
 
 ---
 
@@ -32,12 +32,12 @@
    * フォルダ配下の数百個の測定 CSV や Parquet ファイルをインポート不要で直接 `SELECT` 集計し、結果サマリーだけを `Db_SelectToRange` で Excel セルへ展開できます。
 2. **サーバレス・インプロセス高速 OLAP 処理**
    * SQLite と同じく外部サーバ不要で動作しつつ、列指向エンジンにより大規模集計・ウィンドウ関数・統計計算で圧倒的な処理速度を発揮します。
-3. **DBAddIn 共通 14 コマンド・安全ガード完全継承**
+3. **DBAddIn 共通 15 コマンド・安全ガード完全継承**
    * 他の RDB アドオンと同じ操作体系・パラメータ化クエリ強制・Read-Only ガードを利用できます。
 
 ---
 
-## 🔌 対応コマンド一覧（DBAddIn 共通 14 コマンド）
+## 🔌 対応コマンド一覧（DBAddIn 共通 15 コマンド）
 
 | コマンド群 | コマンド名 | DuckDB における主な動作・用途 |
 | :--- | :--- | :--- |
@@ -45,6 +45,7 @@
 | **ノーコード登録・参照** | `Db_Lookup` / `Db_InsertRow` / `Db_Upsert` | マスタ参照、分析用テーブルへの測定結果登録・更新 |
 | **抽出・統計・汎用 SQL** | `Db_SelectToRange` / `Db_Query` / `Db_Execute` / `Db_Scalar` | 大量 CSV / Parquet の横断 SQL 集計と 2 次元配列展開 |
 | **バイナリ・同期** | `Db_InsertBlob` / `Db_SyncQueue` | バイナリ格納、退避キュー同期 |
+| **拡張方言 SQL** | `Db_NativeSql` | 当該 DB 固有の方言 SQL（ストアド・固有構文等）の直接実行 |
 
 ---
 
@@ -55,8 +56,8 @@
 | **OS** | Windows 10 / Windows 11 (64bit 推奨) |
 | **対応 Excel** | Microsoft Excel 2016 / 2019 / 2021 / Microsoft 365 (デスクトップ版) |
 | **必須本体** | [DBAddIn](https://github.com/Monaca-App/DBAddIn)（または `TermAddIn` シーケンス統合環境） |
-| **同梱プロバイダ** | `DuckDB.NET`（インプロセス実行・外部サーバ不要） |
-| **対応ライセンス** | `DBAddIn_DuckDB.License`（未配置時は 10 分間試用モード予定） |
+| **接続インタフェース / 必要ドライバ（別途導入）** | **外部 ODBC ドライバ**: **`DuckDB Driver`**（DuckDB ODBC Driver、Excel と同一ビット数：64bit 推奨）<br>**正規 .NET ドライバ（優先・任意）**: `DuckDB.NET.Data.dll`（GAC または `Drivers\` フォルダへ配置時は自動優先接続）<br>**ドライバ未導入時**: ローカル起動中の `DbEmulator` がドライバを自動シミュレート |
+| **対応ライセンス** | `DBAddIn_DuckDB.License`（未配置時は 10 分間試用モード） |
 
 ---
 
